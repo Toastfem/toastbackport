@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "id": "toastbackport",
+  "version": "${version}",
+
+  "name": "Toast Backport",
+  "description": "Backports certain features from newer versions to beta 1.7.3!",
+  "authors": [
+    "Toast"
+  ],
+  "contact": {
+    "homepage": ""
+  },
+
+  "license": "GNU GPLv3",
+  "icon": "assets/toastbackport/icon.png",
+
+  "environment": "*",
+  "entrypoints": {
+    "stationapi:event_bus": [
+      "io.github.toastfem.toastbackport.ToastBackport",
+      "io.github.toastfem.toastbackport.event.RecipeListener",
+      "io.github.toastfem.toastbackport.event.BiomeListener",
+      "io.github.toastfem.toastbackport.event.PacketListener"
+    ],
+    "stationapi:event_bus_client": [
+      "io.github.toastfem.toastbackport.event.TextureListener",
+      "io.github.toastfem.toastbackport.event.KeybindListener",
+      "io.github.toastfem.toastbackport.event.KeyPressListener"
+    ],
+    "stationapi:event_bus_server": [
+    ]
+  },
+  "mixins": [
+    "toastbackport.mixins.json"
+  ],
+
+  "depends": {
+    "minecraft": "1.0.0-beta.7.3"
+  }
+}
