@@ -13,14 +13,10 @@ public class TextureListener {
     @Entrypoint.Namespace
     public static Namespace NAMESPACE = Null.get();
 
-    public static int exampleBlockTexture;
-
     @EventListener
     public void registerTextures(TextureRegisterEvent event) {
-        ToastBackport.exampleItem.setTexture(NAMESPACE.id("item/example_item"));
+        ToastBackport.rottenFlesh.setTexture(NAMESPACE.id("item/rotten_flesh"));
 
         ExpandableAtlas terrainAtlas = Atlases.getTerrain();
-        exampleBlockTexture = terrainAtlas.addTexture(NAMESPACE.id("block/example_block")).index;
-        ToastBackport.exampleBlock.textureId = exampleBlockTexture;
     }
 }

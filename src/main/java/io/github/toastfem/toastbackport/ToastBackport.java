@@ -1,9 +1,7 @@
 package io.github.toastfem.toastbackport;
 
-import io.github.toastfem.toastbackport.block.ExampleBlock;
-import io.github.toastfem.toastbackport.block.ExampleBlockWithProperty;
-import io.github.toastfem.toastbackport.item.AngryBlockDetector;
-import io.github.toastfem.toastbackport.item.ExampleItem;
+import io.github.toastfem.toastbackport.block.SmoothStone;
+import io.github.toastfem.toastbackport.item.RottenFlesh;
 import net.mine_diver.unsafeevents.listener.EventListener;
 import net.minecraft.block.Block;
 import net.minecraft.block.material.Material;
@@ -24,24 +22,18 @@ public class ToastBackport {
     public static Logger LOGGER = Null.get();
 
     // Blocks
-    public static Block exampleBlock;
-    public static Block exampleBlockWithProperty;
-    public static Block exampleLog;
+    public static Block smoothStone;
 
     // Items
-    public static Item angryBlockDetector;
-    public static Item exampleItem;
+    public static Item rottenFlesh;
 
     @EventListener
     public void registerBlocks(BlockRegistryEvent event) {
-        exampleBlock = new ExampleBlock(NAMESPACE.id("example_block")).setTranslationKey(NAMESPACE, "example_block");
-        exampleBlockWithProperty = new ExampleBlockWithProperty(NAMESPACE.id("example_block_with_property"), Material.WOOD).setTranslationKey(NAMESPACE, "example_block_with_property");
-        exampleLog = new TemplateBlock(NAMESPACE.id("example_log"), Material.WOOD).setTranslationKey(NAMESPACE, "example_log").setSoundGroup(Block.WOOD_SOUND_GROUP).setHardness(0.5F);
+        smoothStone = new SmoothStone(NAMESPACE.id("smooth_stone")).setTranslationKey(NAMESPACE, "smooth_stone");
     }
 
     @EventListener
     public void registerItems(ItemRegistryEvent event) {
-        angryBlockDetector = new AngryBlockDetector(NAMESPACE.id("angry_block_detector")).setTranslationKey(NAMESPACE, "angry_block_detector");
-        exampleItem = new ExampleItem(NAMESPACE.id("example_item")).setTranslationKey(NAMESPACE, "example_item");
+        rottenFlesh = new RottenFlesh(NAMESPACE.id("rotten_flesh")).setTranslationKey(NAMESPACE, "rotten_flesh");
     }
 }
